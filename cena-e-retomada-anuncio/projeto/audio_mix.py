@@ -64,8 +64,8 @@ def clap():
     return x * e
 def hat(dec=.02):
     t = env_t(int(.12 * SR)); return hp(rng.standard_normal(len(t)), 7500) * np.exp(-t / dec)
-def crash(dur=1.6):
-    t = env_t(int(dur * SR)); x = hp(rng.standard_normal(len(t)), 5000); return x * np.exp(-t / .5) * np.minimum(1, t / .005)
+def crash(dur=1.0):
+    t = env_t(int(dur * SR)); x = hp(lp(rng.standard_normal(len(t)), 11000), 4000); return x * np.exp(-t / .28) * np.minimum(1, t / .005)
 def marimba(f, vel=1., dec=.25):
     t = env_t(int(.9 * SR))
     s = np.sin(2 * np.pi * f * t) + .35 * np.sin(2 * np.pi * 4 * f * t) * np.exp(-t / .025) + .1 * np.sin(2 * np.pi * 2 * f * t)
@@ -109,12 +109,12 @@ for b in range(int(np.ceil(END_HIT / BAR))):
         if ln and b >= 1 and not brk: place(lead, bellv(midi(ln), .6), tt)
     place(pad, padn([midi(x) for x in c[1:5]], BAR + .3), t0)
 fin = CH['D']
-place(kicks, KICK, END_HIT, 1.); place(drums, CLAP, END_HIT, .45); place(drums, crash(), END_HIT, .35)
+place(kicks, KICK, END_HIT, 1.); place(drums, CLAP, END_HIT, .45); place(drums, crash(), END_HIT, .18)
 place(bass, bassn(midi(fin[0]), 1.0), END_HIT)
 place(keys, sum(marimba(midi(x + 12), .8, .6) for x in fin[1:5]) / 2, END_HIT)
 place(lead, bellv(midi(86), .7, .8), END_HIT)
 place(pad, padn([midi(x) for x in fin[1:5]], 1.0), END_HIT)
-for x in (TT['toScene'], TT['wipeB'] + .12, TT['irisC']): place(drums, crash(), x, .28)
+for x in (TT['toScene'], TT['wipeB'] + .12, TT['irisC']): place(drums, crash(), x, .14)
 
 IR = make_ir()
 t = np.arange(N) / SR
