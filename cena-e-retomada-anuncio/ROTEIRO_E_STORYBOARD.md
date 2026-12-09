@@ -1,52 +1,50 @@
-# Cena e Retomada · Anúncio Reels 24 s
+# Cena e Retomada · Anúncio Reels (v2, mais dinâmica)
 
-**Arquivo final:** `Cena_e_Retomada_Reels_24s_1080x1920.mp4`
-MP4 9:16 · 1080 × 1920 · H.264 High · 30 fps (720 quadros) · AAC 48 kHz, 192 kbps · 24,0 s · −14,6 LUFS, pico −1,2 dBTP
+**Arquivo final:** `Cena_e_Retomada_Reels_v2_1080x1920.mp4`
+MP4 9:16 · 1080 × 1920 · H.264 High · 30 fps (renderizado a 60 quadros/s e mesclado, para ter motion blur) · AAC 48 kHz, 192 kbps · 25,0 s · −14,0 LUFS, pico −1,1 dBTP
 
-**Objetivo:** gerar mensagens no Direct de adultos interessados nos horários da primeira turma.
-**Ideia:** o público já cai dentro de uma atividade no primeiro quadro: "Are you free on Friday?". A edição mostra o método em 3 momentos: (1) situação do dia a dia, (2) prática com a professora, (3) retomada em outra aula.
-
----
-
-## Identidade usada
-- Paleta do perfil: azul-marinho `#0B1A40` / `#102657`, vermelho da marca `#D7192A` (destaque em texto sobre o azul: `#FF4D5A`), marfim `#F6F3EB` (cartela da oferta).
-- Fonte: DM Sans (regular 400 e semibold 600). Inglês com 86 px, apoios com 46 px, preço e CTA com 70 px.
-- Faixa curva vermelha na parte de baixo, como nos posts do perfil. Ela é só decorativa e fica na área que a interface do Reels cobre.
-- Sem pessoas, rostos, avatares, imagens de banco, telas de app ou 3D.
-
-## Área segura (base 1080 × 1920)
-Conteúdo principal entre x 110–930 e y 320–1150. Nada importante nos 14% superiores (y < 269) nem nos 35% inferiores (y > 1248). Conferido quadro a quadro com a área segura sobreposta.
+## O que mudou em relação à v1
+- **Ritmo:** a locução agora é contínua e conversada, sem pausas travadas. A narradora também fala as respostas em inglês ("Yes, I am!", "I’m free on Saturday!").
+- **Voz:** mais jovem e brilhante. É uma mistura de 75% `pf_dora` com 25% `af_bella` (Kokoro), falando 6% mais rápido e com o tom 1,2 semitom acima, preservando os formantes para soar natural. Também tem EQ de presença, compressão e de-esser.
+- **Movimento:** câmera sempre viva (zoom lento + leve deriva) e um "punch" de zoom em cada entrada de cena. A pergunta e as respostas viram balões de conversa que entram com efeito de mola, e as palavras sobem uma a uma. O "Como você responderia?" ganhou um balão de "digitando…". O calendário cai quicando, com os dias em cascata, e na troca para sábado o destaque desliza e solta faíscas. "Friday" vira "weekend" num giro tipo letreiro.
+- **Transições:** uma diagonal vermelha da marca leva para a oferta, e um círculo se abre a partir do preço para o CTA.
+- **Oferta:** cartões deslizando, ponto "ao vivo" pulsando, preço entrando com pop e um brilho que passa por cima.
+- **CTA:** "TURMA" é digitado letra a letra, com cursor. Um avião de papel voa até o "Direct", a logo entra girando e a seta para baixo quica apontando o botão "Enviar mensagem".
+- **Fundo:** brilhos que se movem devagar, grade de pontos subindo, estrelinhas (✦ da logo) piscando e a faixa vermelha ondulando.
+- **Trilha nova:** original, 112 BPM, pop leve e alegre com marimba, palmas, baixo e acordes no contratempo. Ela começa abafada no gancho e "abre" na primeira cena, tem um riser antes da oferta e uma pausa antes do CTA. Termina com uma batida final.
+- **Efeitos sincronizados:** pops nos balões, whooshes nas transições, sino no sábado, brilho no preço, cliques da digitação, avião e "tchan" da logo. Todos em volume baixo, para não exagerar.
 
 ---
 
-## Storyboard
+## Storyboard (tempos em segundos)
 
-| Tempo | Tela (texto exato · posição) | Animação | Locução (início) | Som |
+| Tempo | Tela | Movimento | Locução (entra em) | Som |
 |---|---|---|---|---|
-| **0,00–2,40 · Gancho** | "Are you free / on **Friday**?" (86 px, x 110, y 700). "Friday" em vermelho com sublinhado. Abaixo: "Como você responderia?" (46 px, y 930) e uma barrinha de "pense" | Já aparece completo no 1º quadro. O sublinhado entra em 0,20 s. A barra enche de 1,45 a 2,35 s (tempo para pensar) | 0,12 s · "Are you free on Friday?" | Toque (sino Lá6) em 0,00 s. Trilha começa junto, sem introdução |
-| **2,40–5,70 · A cena** | Calendário (seg 1 → dom 7, sexta 5 em destaque) em y 330. Etapa "① Uma situação do dia a dia" (46 px, y 516). Pergunta sobe para y 616 | Pergunta sobe 84 px em 220 ms. Calendário e etapa entram em 180 ms (fade + 26 px) | 2,52 s · "A aula começa com uma situação do dia a dia." | — |
-| **5,70–9,80 · A prática** | Etapa "② Prática com a professora". Régua vermelha + "Yes, I am." (86 px, x 110, y 892) | Resposta entra em 6,08 s e fica 3,7 s na tela | 5,80 s · "Você ensaia a resposta com a professora." | — |
-| **9,80–14,60 · A retomada** | Etapa "③ Em outra aula". 2ª linha da pergunta vira "this weekend?". Destaque do calendário passa da sexta para o **sábado**. Em 11,30 s: "I’m free on / **Saturday**." | Mesmo layout da cena 1. O destaque desliza em 220 ms. A resposta entra 1,5 s depois | 9,92 s · "Em outra aula, você usa o que aprendeu numa situação nova." | Deslize + dois toques (Fá#6 → Lá6) em 9,80–9,99 s |
-| **14,60–19,00 · A oferta** | Corte seco para a cartela marfim, tudo centralizado: "● Inglês on-line ao vivo" (y 490) · "Turma de 3 a 4 alunos" (y 560) · traço · "8 aulas em 4 semanas" (70 px, y 694) · pílula vermelha "R$ 219 por aluno" (70 px, y 822) | Entradas em cascata de 14,60 a 15,56 s. Valor e duração ficam 3,4 s na tela | 14,70 s · "Inglês ao vivo, em turmas de até quatro pessoas." | — |
-| **19,00–24,00 · CTA** | Fundo azul, centralizado: "Mande [TURMA] / no Direct" (70 px, TURMA em etiqueta marfim) · "Início previsto para fevereiro" (46 px) · logo (176 px, espaço reservado) · "Cena e Retomada" (38 px) · seta para baixo indicando o botão "Enviar mensagem" | Entradas de 19,00 a 20,30 s. O CTA fica até o último quadro | 19,24 s · "Quer saber os horários de fevereiro? Manda TURMA no Direct." | A trilha resolve no acorde final e desce até 24 s |
+| **0,00–2,95 · Gancho** | Balão branco "Are you free / on **Friday**?" (86 px, x 110), já visível no 1º quadro. Abaixo: "Como você responderia?" (46 px) e o balão "…" digitando a partir de 1,45 | Marca-texto passa no "Friday" (0,25 s). Balão flutuando leve, câmera viva | 0,08 "Are you free on Friday?" · 1,40 "Como você responderia?" | Toque + pop na abertura. A trilha começa abafada |
+| **2,95–6,35 · ① A cena** | Calendário de 1 a 7 de fev/27, com destaque na SEX 5. Etiqueta "① Uma situação do dia a dia". O balão sobe | Balão sobe com mola, o calendário cai quicando, os dias entram em cascata | 3,10 "A aula começa assim: com uma situação do dia a dia." | Whoosh, a trilha "abre", pancada leve e clique |
+| **6,35–10,00 · ② A prática** | Etiqueta "② Prática com a professora". Balão vermelho "Yes, I am!" a partir de 7,70 (2,2 s na tela) | Pop com mola, palavras sobem uma a uma | 6,35 "Aí você treina a resposta com a professora:" · 8,90 "Yes, I am!" | Pop |
+| **10,00–14,55 · ③ A retomada** | Etiqueta "③ Em outra aula". "on Friday?" gira para "this **weekend**?". O destaque desliza para o SÁB 6, com faíscas. Em 11,90: "I’m free on / **Saturday**!" (2,7 s na tela) | Mesmo layout da cena ①, para a conexão ficar evidente | 10,05 "E, em outra aula, você usa isso numa situação nova:" · 13,35 "I’m free on Saturday!" | Sino duplo + brilho no sábado, pops |
+| **14,55–19,95 · A oferta** | Fundo marfim: "● Inglês on-line ao vivo", cartão "Turma de 3 a 4 alunos", cartão "8 aulas em 4 semanas", pílula vermelha "R$ 219 por aluno" (preço + duração na tela por ~3 s) | Diagonal vermelha, palavras sobem, cartões deslizam, o preço dá um pop e recebe um brilho | 14,95 "Inglês ao vivo, em turmas de até quatro pessoas. São oito aulas em quatro semanas." | Riser + whoosh, swishes, pop e brilho |
+| **19,95–25,00 · CTA** | "Mande [TURMA] / no Direct" (70 px) · "Início previsto para fevereiro" · logo (176 px, espaço reservado) · "Cena e Retomada" · seta para baixo | Círculo se abre, avião de papel voa, TURMA é digitado, a logo entra girando, a seta quica | 20,25 "Quer saber os horários de fevereiro? Manda TURMA no Direct!" | Pausa na batida, whoosh, avião, cliques, "tchan" e batida final em 24,0 |
 
-Há uma faixa de apoio por vez e não há legenda queimada, então o texto de tela não disputa atenção. O vídeo se entende com o som desligado.
+Há uma faixa de apoio por vez e não há legenda queimada. O vídeo se entende com o som desligado, e o conteúdo fica todo entre x 110–930 e y 320–1150 (fora dos 14% superiores e dos 35% inferiores).
 
 ---
 
-## Locução para regravar com a Stefani (tempos de entrada)
-Ritmo de professora explicando de perto, sem pressa. Pronuncie bem a frase em inglês.
+## Locução para regravar com a Stefani
+Grave cada trecho em um arquivo (48 kHz, mono) com o nome abaixo, salve em `projeto/audio/` e rode `node render.js`. Esse comando refaz a mix e o vídeo.
 
-| Entra em | Cabe em | Fala |
+| Arquivo | Entra em | Fala |
 |---|---|---|
-| 0,12 s | até 2,3 s | "Are you free on Friday?" |
-| 2,52 s | até 5,6 s | "A aula começa com uma situação do dia a dia." |
-| 5,80 s | até 9,7 s | "Você ensaia a resposta com a professora." |
-| 9,92 s | até 14,5 s | "Em outra aula, você usa o que aprendeu numa situação nova." |
-| 14,70 s | até 18,9 s | "Inglês ao vivo, em turmas de até quatro pessoas." |
-| 19,24 s | até 23,6 s | "Quer saber os horários de fevereiro? Manda TURMA no Direct." |
-
-Para trocar a voz: grave cada frase em um arquivo, salve como `projeto/audio/voz_l1.wav` … `voz_l6.wav` (48 kHz, mono), rode `python3 audio_mix.py` e depois `node render.js`. A versão atual usa voz sintética (Kokoro TTS, voz pf_dora, gerada offline).
+| voz_a1.wav | 0,08 | Are you free on Friday? |
+| voz_a2.wav | 1,40 | Como você responderia? |
+| voz_b1.wav | 3,10 | A aula começa assim: com uma situação do dia a dia. |
+| voz_c1.wav | 6,35 | Aí você treina a resposta com a professora: |
+| voz_c2.wav | 8,90 | Yes, I am! |
+| voz_d1.wav | 10,05 | E, em outra aula, você usa isso numa situação nova: |
+| voz_d2.wav | 13,35 | I’m free on Saturday! |
+| voz_e1.wav | 14,95 | Inglês ao vivo, em turmas de até quatro pessoas. São oito aulas em quatro semanas. |
+| voz_f1.wav | 20,25 | Quer saber os horários de fevereiro? Manda TURMA no Direct! |
 
 ---
 
@@ -56,21 +54,9 @@ Para trocar a voz: grave cada frase em um arquivo, salve como `projeto/audio/voz
 - **Destino:** Instagram Direct · botão "Enviar mensagem"
 - **Mensagem sugerida:** Oi! Quero saber os horários da turma de inglês de fevereiro.
 
----
-
-## Conferência final
-- [x] 24,0 s, 1080 × 1920, H.264, 30 fps, AAC
-- [x] O 1º quadro já mostra a pergunta (sem cartela de marca nem introdução musical)
-- [x] Tempos de leitura: "Yes, I am." 3,7 s (pedido ≥ 2 s). Preço + duração 3,4 s (pedido ≥ 3 s). CTA 5 s
-- [x] Inglês revisado: "Are you free on Friday?" · "Yes, I am." · "Are you free this weekend?" · "I’m free on Saturday."
-- [x] Preço "R$ 219 por aluno", "8 aulas em 4 semanas", "Turma de 3 a 4 alunos" e "Início previsto para fevereiro"
-- [x] Sem promoção, promessa de fluência, depoimento ou recurso de plataforma não confirmado
-- [x] Calendário: semana de 1 a 7 de fev/2027 (sexta = 5, sábado = 6, datas reais)
-- [x] Áudio −14,6 LUFS integrado, pico −1,2 dBTP. A trilha abaixa ~7 dB enquanto a voz fala
-- [x] Trilha e efeitos 100% originais, sintetizados em `projeto/audio_mix.py` (sem samples nem licenças de terceiros)
-
 ## Projeto editável (`projeto/`)
-- `index.html`: toda a animação em camadas de texto editáveis, com os tempos no objeto `TIMELINE`. Abra no navegador com `?play` para tocar ou `?t=12.5` para ver um quadro.
-- `assets/logo_placeholder.png`: logo recortada do perfil. Troque pela logo original em alta resolução (o espaço é de 176 × 176 px).
-- `audio/`: separado em voz, trilha, efeitos e mix. Serve para remontar no CapCut, se preferir.
-- `audio_mix.py`: compõe a trilha e os efeitos e faz a mixagem. `render.js` renderiza o MP4. `tts_locucao.py` gera a locução.
+- `index.html`: toda a animação. Os textos são camadas editáveis e os tempos ficam no objeto `T`. Abra com `?play` para tocar ou `?t=12.4` para ver um quadro.
+- `audio_mix.py`: trilha, efeitos e mixagem (tudo sintetizado, sem samples de terceiros). Os efeitos seguem os tempos de `index.html` automaticamente.
+- `tts_locucao.py`: gera a locução (Kokoro, offline). `render.js` gera o MP4 final.
+- `assets/logo_placeholder.png`: troque pela logo original em alta resolução.
+- `audio/`: voz, trilha e efeitos separados, para remontar no CapCut se preferir.
