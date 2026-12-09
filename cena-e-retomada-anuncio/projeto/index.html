@@ -2,99 +2,107 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Cena e Retomada · Anúncio Reels v2</title>
+<title>Cena e Retomada · Anúncio Reels v3</title>
 <!--
-  PROJETO EDITÁVEL v2 — Cena e Retomada · Reels 9:16 (1080×1920, 25 s)
-  • Textos: procure "TEXTO". Tempos: objeto T (segundos), alinhado com a locução (VOICE_AT em audio_mix.py).
-  • Logo: troque assets/logo_placeholder.png pela original (slot de 176×176).
-  • Prévia no navegador: index.html?play  ou  index.html?t=12.4
+  PROJETO EDITÁVEL v3 — Cena e Retomada · Reels 9:16 (1080×1920, 23 s)
+  • Textos: procure "TEXTO". Tempos: objeto T (segundos), casados com a locução (VOICE_AT em audio_mix.py).
+  • Logo: troque assets/logo_placeholder.png pela original (slot 176×176).
+  • Prévia: index.html?play   ou   index.html?t=12.4
 -->
 <style>
 @font-face{font-family:'DM Sans';src:url('fonts/DMSans.ttf') format('truetype');font-weight:100 1000;}
 :root{--navy:#0B1A40;--red:#D7192A;--red-hi:#FF4D5A;--ivory:#F6F3EB;}
 *{box-sizing:border-box}
 html,body{margin:0;background:#000}
-#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'DM Sans',sans-serif;
-  -webkit-font-smoothing:antialiased;color:#fff}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;color:#fff}
 .scene{position:absolute;inset:0;overflow:hidden}
 .cam{position:absolute;inset:0;transform-origin:540px 720px}
 .abs{position:absolute}
-.navyBg{background:radial-gradient(80% 50% at 25% 30%,#1B3C8C 0%,rgba(27,60,140,0) 70%),linear-gradient(170deg,#112A60 0%,#0B1A40 55%,#071230 100%)}
-.blob{position:absolute;border-radius:50%;pointer-events:none}
-.w{display:inline-block;white-space:pre;will-change:transform,opacity}
+.fill{position:absolute;inset:0}
+.blob{position:absolute;border-radius:50%;left:0;top:0}
+.w{display:inline-block;white-space:pre}
+.marq{position:absolute;left:0;white-space:nowrap;font-weight:800;letter-spacing:-0.02em;color:transparent}
+.navyBase{background:linear-gradient(170deg,#0F2457 0%,#0A1840 50%,#060F2C 100%)}
+.ivoryBase{background:linear-gradient(175deg,#FCFAF5 0%,#F6F3EB 55%,#EFE9DC 100%)}
+#grain{position:absolute;inset:-64px;opacity:.07;mix-blend-mode:overlay;pointer-events:none}
 
 /* balões */
 .bub{position:absolute;left:110px;border-radius:46px;padding:22px 40px 24px;transform-origin:30px 100%}
 .bub:after{content:'';position:absolute;left:46px;bottom:-26px;border-style:solid;border-width:28px 30px 0 0;border-color:inherit}
-.bubQ{background:#fff;color:var(--navy);border-color:#fff transparent transparent transparent}
-.bubA{background:var(--red);color:#fff;border-color:var(--red) transparent transparent transparent;box-shadow:0 18px 40px rgba(215,25,42,.35)}
+.bubQ{background:#fff;color:var(--navy);border-color:#fff transparent transparent transparent;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.bubA{background:var(--red);color:#fff;border-color:var(--red) transparent transparent transparent;box-shadow:0 22px 50px rgba(215,25,42,.45)}
 .en{font-size:86px;font-weight:600;line-height:96px;letter-spacing:-0.018em;white-space:nowrap}
-.mk{background:linear-gradient(#FFD6DA,#FFD6DA) no-repeat 0 82%/0% 42%;color:var(--red);padding:0 4px;margin:0 -4px}
+.mk{background:linear-gradient(#FFD6DA,#FFD6DA) no-repeat 0 82%/0% 42%;color:var(--red);padding:0 4px;margin:0 -4px;display:inline-block}
 .mkW{display:inline-block;padding:0 14px;margin:0 6px 0 -14px;border-radius:18px;line-height:88px;transform-origin:50% 60%}
-#qL1{display:inline-block}
-.roll{position:relative;height:96px;overflow:hidden}
+.roll{position:relative;height:100px;overflow:hidden;margin-bottom:-4px}
 .roll>div{position:absolute;left:0;top:0}
-
+#qL1{display:inline-block}
 .sup{font-size:46px;font-weight:500;line-height:56px;white-space:nowrap}
-.chipStep{position:absolute;left:110px;top:504px;display:flex;align-items:center;gap:18px;padding:8px 26px 8px 8px;border-radius:40px;
-  background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.16)}
-.chipStep .n{width:52px;height:52px;border-radius:50%;background:var(--red);font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+.chipStep{position:absolute;left:110px;top:504px;display:flex;align-items:center;gap:18px;padding:8px 28px 8px 8px;border-radius:40px;
+  background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(6px)}
+.chipStep .n{width:52px;height:52px;border-radius:50%;background:var(--red);font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.chipStep .n span{position:absolute;left:0;width:52px;text-align:center;line-height:52px}
 .chipStep .sup{font-size:42px;line-height:52px}
 
-/* calendário */
-#cal{left:110px;top:322px;width:820px;height:140px;border-radius:30px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16)}
-#calPill{position:absolute;top:9px;width:101px;height:118px;border-radius:24px;background:var(--red);box-shadow:0 10px 30px rgba(215,25,42,.5)}
-.col{position:absolute;top:0;width:117.14px;height:136px;text-align:center;color:rgba(255,255,255,.6)}
+#cal{left:110px;top:322px;width:820px;height:140px;border-radius:30px;background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.18)}
+#calPill{position:absolute;top:9px;width:101px;height:118px;border-radius:24px;background:var(--red);box-shadow:0 10px 30px rgba(215,25,42,.55)}
+#calRing{position:absolute;top:9px;width:101px;height:118px;border-radius:24px;border:4px solid #FF8A93}
+.col{position:absolute;top:0;width:117.14px;height:136px;text-align:center;color:rgba(255,255,255,.6);transform-origin:50% 0}
 .col .d{display:block;margin-top:24px;font-size:25px;font-weight:600;letter-spacing:.08em;line-height:30px}
 .col .n{display:block;margin-top:6px;font-size:44px;font-weight:600;line-height:50px}
 .col.on{color:#fff}
-.spark{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px}
 
-/* digitando */
-#typing{left:110px;top:1066px;width:176px;height:84px;border-radius:42px;background:rgba(255,255,255,.14);transform-origin:20px 100%}
+#typing{left:110px;top:1066px;width:176px;height:84px;border-radius:42px;background:rgba(255,255,255,.16);transform-origin:20px 100%}
 #typing i{position:absolute;top:32px;width:20px;height:20px;border-radius:50%;background:#fff}
 
+.conf{position:absolute;left:0;top:0;width:12px;height:22px;border-radius:3px;opacity:0}
+
 /* oferta */
-.ivoryBg{background:linear-gradient(175deg,#FBF9F4 0%,#F6F3EB 60%,#EEE9DD 100%)}
-.card{position:absolute;left:110px;width:820px;border-radius:32px;background:#fff;box-shadow:0 14px 36px rgba(11,26,64,.10);
+.card{position:absolute;left:110px;width:820px;border-radius:32px;background:#fff;box-shadow:0 18px 44px rgba(11,26,64,.12);
   display:flex;align-items:center;justify-content:center;gap:24px;color:var(--navy)}
-#offTitle{left:0;width:1080px;top:398px;text-align:center;font-size:52px;font-weight:700;line-height:64px;color:var(--navy);white-space:nowrap}
-#liveDot{display:inline-block;position:relative;width:22px;height:22px;border-radius:50%;background:var(--red);margin-right:20px;vertical-align:5px}
+#offTitle{left:0;width:1080px;top:392px;text-align:center;font-size:56px;font-weight:700;line-height:66px;color:var(--navy);white-space:nowrap}
+#liveDot{display:inline-block;position:relative;width:24px;height:24px;border-radius:50%;background:var(--red);margin-right:20px;vertical-align:6px}
 #liveRing{position:absolute;inset:0;border-radius:50%;border:3px solid var(--red)}
-#offTurma{top:510px;height:120px;font-size:46px;font-weight:500}
-#offAulas{top:660px;height:140px;font-size:70px;font-weight:700;letter-spacing:-0.015em}
-#offPreco{left:180px;top:840px;width:720px;height:140px;border-radius:70px;background:var(--red);color:#fff;font-size:70px;font-weight:700;
-  display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 20px 44px rgba(215,25,42,.35);letter-spacing:-0.015em}
-#shine{position:absolute;top:-20px;left:0;width:120px;height:180px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:skewX(-20deg)}
+#offTurma{top:506px;height:124px;font-size:48px;font-weight:500}
+#offAulas{top:656px;height:144px;font-size:70px;font-weight:700;letter-spacing:-0.015em}
+#offPreco{left:150px;top:838px;width:780px;height:146px;border-radius:73px;background:var(--red);color:#fff;font-size:72px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 22px 50px rgba(215,25,42,.38);letter-spacing:-0.015em}
+#offPreco .dg{display:inline-block;height:86px;overflow:hidden;vertical-align:top;line-height:86px}
+#offPreco .dg>span{display:block;text-align:center;margin-left:-20px;margin-right:-20px}
+#shine{position:absolute;top:-20px;left:0;width:140px;height:190px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.6),rgba(255,255,255,0))}
+#precoRing{left:150px;top:838px;width:780px;height:146px;border-radius:73px;border:5px solid var(--red)}
 
 /* CTA */
-.ctaL{left:0;width:1080px;text-align:center;font-size:70px;font-weight:700;line-height:90px;letter-spacing:-0.015em;white-space:nowrap}
-#chip{display:inline-block;position:relative;background:var(--ivory);color:var(--navy);border-radius:20px;padding:0 24px;margin-left:18px;line-height:88px;min-width:286px;text-align:left}
-#cursor{display:inline-block;width:5px;height:60px;background:var(--red);vertical-align:-8px;margin-left:4px}
-#logoSlot{left:452px;top:800px;width:176px;height:176px;border-radius:50%;overflow:hidden;background:#000;
-  box-shadow:0 0 0 4px rgba(255,255,255,.18),0 18px 44px rgba(0,0,0,.4)}
+.ctaL{left:0;width:1080px;text-align:center;font-size:72px;font-weight:700;line-height:92px;letter-spacing:-0.015em;white-space:nowrap}
+#chip{display:inline-block;position:relative;background:var(--ivory);color:var(--navy);border-radius:20px;padding:0 24px;margin-left:18px;line-height:90px;min-width:296px;text-align:left}
+#chipGlow{position:absolute;inset:-6px;border-radius:26px;border:4px solid #FF8A93}
+#cursor{display:inline-block;width:5px;height:62px;background:var(--red);vertical-align:-8px;margin-left:4px}
+#logoSlot{left:452px;top:812px;width:176px;height:176px;border-radius:50%;overflow:hidden;background:#000;box-shadow:0 18px 44px rgba(0,0,0,.45)}
 #logoSlot img{width:100%;height:100%;display:block}
+#logoRing{left:436px;top:796px;width:208px;height:208px}
 </style>
 </head>
 <body>
 <div id="stage">
 
-<!-- ===================== CENA A (gancho → retomada) ===================== -->
-<div class="scene navyBg" id="sceneA"><div class="cam" id="camA">
-  <div class="blob" id="blobA1" style="width:820px;height:820px;background:radial-gradient(circle,rgba(56,102,214,.35),rgba(56,102,214,0) 68%)"></div>
-  <div class="blob" id="blobA2" style="width:700px;height:700px;background:radial-gradient(circle,rgba(215,25,42,.20),rgba(215,25,42,0) 68%)"></div>
-  <svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs>
-    <pattern id="dotsA" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="rgba(255,255,255,.07)"/></pattern></defs>
-    <rect id="dotsRectA" x="-44" y="-44" width="1170" height="2010" fill="url(#dotsA)"/>
-    <path id="swA1" fill="#D7192A"/><path id="swA2" fill="#091433"/><path id="swA3" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none"/>
+<!-- ===================== CENA A: gancho → ① → ② → ③ ===================== -->
+<div class="scene navyBase" id="sceneA"><div class="cam" id="camA">
+  <div class="blob" id="aB1" style="width:900px;height:900px;background:radial-gradient(circle,rgba(47,91,234,.55),rgba(47,91,234,0) 66%)"></div>
+  <div class="blob" id="aB2" style="width:760px;height:760px;background:radial-gradient(circle,rgba(215,25,42,.38),rgba(215,25,42,0) 66%)"></div>
+  <div class="blob" id="aB3" style="width:640px;height:640px;background:radial-gradient(circle,rgba(130,70,220,.30),rgba(130,70,220,0) 66%)"></div>
+  <div class="marq" id="aM1" style="top:36px;font-size:230px;-webkit-text-stroke:2px rgba(255,255,255,.08)">FRIDAY ✦ WEEKEND ✦ SATURDAY ✦ FRIDAY ✦ WEEKEND ✦ SATURDAY ✦</div>
+  <div class="marq" id="aM2" style="top:1290px;font-size:300px;-webkit-text-stroke:2px rgba(255,255,255,.07)">ARE YOU FREE? ✦ ARE YOU FREE? ✦ ARE YOU FREE? ✦</div>
+  <svg class="abs" width="1080" height="1920" style="left:0;top:0">
+    <defs><linearGradient id="ribA" x1="0" x2="1"><stop offset="0" stop-color="#FF4D5A" stop-opacity="0"/><stop offset=".5" stop-color="#FF4D5A"/><stop offset="1" stop-color="#ffffff" stop-opacity=".2"/></linearGradient></defs>
+    <path id="aS1" fill="#D7192A"/><path id="aS2" fill="#071131"/>
+    <path id="aR1" stroke="url(#ribA)" stroke-width="4" fill="none"/><path id="aR2" stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none"/><path id="aR3" stroke="url(#ribA)" stroke-width="9" fill="none" opacity=".5"/>
   </svg>
-  <svg class="abs twinkle" style="left:930px;top:262px" width="44" height="44" viewBox="-22 -22 44 44"><path d="M0-20C2-6 6-2 20 0 6 2 2 6 0 20-2 6-6 2-20 0-6-2-2-6 0-20Z" fill="#fff"/></svg>
-  <svg class="abs twinkle" style="left:70px;top:1190px" width="34" height="34" viewBox="-22 -22 44 44"><path d="M0-20C2-6 6-2 20 0 6 2 2 6 0 20-2 6-6 2-20 0-6-2-2-6 0-20Z" fill="#FF8A93"/></svg>
-  <svg class="abs twinkle" style="left:960px;top:1150px" width="28" height="28" viewBox="-22 -22 44 44"><path d="M0-20C2-6 6-2 20 0 6 2 2 6 0 20-2 6-6 2-20 0-6-2-2-6 0-20Z" fill="#fff"/></svg>
+  <div id="partsA"></div>
+  <div class="abs" id="bigQ" style="left:640px;top:420px;font-size:820px;font-weight:800;line-height:820px;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.07)">?</div>
 
-  <!-- calendário: semana de 1 a 7 de fevereiro de 2027 -->
   <div class="abs" id="cal">
-    <div id="calPill"></div>
+    <div id="calRing"></div><div id="calPill"></div>
     <div class="col" style="left:0"><span class="d">SEG</span><span class="n">1</span></div>
     <div class="col" style="left:117.14px"><span class="d">TER</span><span class="n">2</span></div>
     <div class="col" style="left:234.28px"><span class="d">QUA</span><span class="n">3</span></div>
@@ -102,28 +110,27 @@ html,body{margin:0;background:#000}
     <div class="col" id="colSex" style="left:468.56px"><span class="d">SEX</span><span class="n">5</span></div>
     <div class="col" id="colSab" style="left:585.70px"><span class="d">SÁB</span><span class="n">6</span></div>
     <div class="col" style="left:702.84px"><span class="d">DOM</span><span class="n">7</span></div>
-    <div id="sparks"></div>
   </div>
 
-  <!-- etapas do método (TEXTO) -->
-  <div class="chipStep" id="step1"><span class="n">1</span><span class="sup">Uma situação do dia a dia</span></div>
-  <div class="chipStep" id="step2"><span class="n">2</span><span class="sup">Prática com a professora</span></div>
-  <div class="chipStep" id="step3"><span class="n">3</span><span class="sup">Em outra aula</span></div>
+  <!-- etapa do método: o número gira 1 → 2 → 3 e o texto troca (TEXTO) -->
+  <div class="chipStep" id="chipStep"><span class="n"><span id="nA">1</span><span id="nB">2</span></span>
+    <span class="sup" id="stBox" style="position:relative;display:inline-block;height:52px;width:560px">
+      <span class="abs" id="st1" style="left:0;top:0">Uma situação do dia a dia</span>
+      <span class="abs" id="st2" style="left:0;top:0">Prática com a professora</span>
+      <span class="abs" id="st3" style="left:0;top:0">Em outra aula</span></span></div>
 
+  <div id="confA"></div>
   <!-- pergunta (TEXTO) -->
   <div class="bub bubQ" id="qBub">
-    <div class="en" id="qL1">Are you free</div>
+    <div class="en" id="qL1"><span class="w">Are</span><span class="w"> you</span><span class="w"> free</span></div>
     <div class="roll en" id="qRoll">
-      <div id="qL2a">on <span class="mk" id="mkFri">Friday</span>?</div>
+      <div id="qL2a"><span class="w">on</span> <span class="mk" id="mkFri"><span class="L">F</span><span class="L">r</span><span class="L">i</span><span class="L">d</span><span class="L">a</span><span class="L">y</span></span>?</div>
       <div id="qL2b">this <span class="mk" id="mkWk">weekend</span>?</div>
     </div>
   </div>
-
-  <!-- gancho (TEXTO) -->
-  <div class="abs sup" id="hookSub" style="left:110px;top:996px;color:rgba(255,255,255,.9)">Como você responderia?</div>
+  <div class="abs sup" id="hookSub" style="left:110px;top:996px;color:rgba(255,255,255,.92)"><span class="w">Como</span><span class="w"> você</span><span class="w"> responderia?</span></div>
   <div class="abs" id="typing"><i style="left:38px"></i><i style="left:78px"></i><i style="left:118px"></i></div>
 
-  <!-- respostas (TEXTO) -->
   <div class="bub bubA en" id="a1" style="top:884px"><span class="w">Yes,</span><span class="w"> I</span><span class="w"> am!</span></div>
   <div class="bub bubA" id="a2" style="top:884px">
     <div class="en"><span class="w">I’m</span><span class="w"> free</span><span class="w"> on</span></div>
@@ -131,262 +138,304 @@ html,body{margin:0;background:#000}
   </div>
 </div></div>
 
-<!-- ===================== CENA B (oferta) ===================== -->
-<div class="scene ivoryBg" id="sceneB"><div class="cam" id="camB">
-  <svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs>
-    <pattern id="dotsB" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="rgba(11,26,64,.07)"/></pattern></defs>
-    <rect id="dotsRectB" x="-44" y="-44" width="1170" height="2010" fill="url(#dotsB)"/>
-    <path id="swB1" fill="#0B1A40"/><path id="swB2" stroke="#D7192A" stroke-width="12" fill="none"/>
+<!-- ===================== CENA B: oferta ===================== -->
+<div class="scene ivoryBase" id="sceneB"><div class="cam" id="camB">
+  <div class="blob" id="bB1" style="width:900px;height:900px;background:radial-gradient(circle,rgba(255,77,90,.20),rgba(255,77,90,0) 66%)"></div>
+  <div class="blob" id="bB2" style="width:800px;height:800px;background:radial-gradient(circle,rgba(47,91,234,.16),rgba(47,91,234,0) 66%)"></div>
+  <div class="marq" id="bM1" style="top:60px;font-size:220px;-webkit-text-stroke:2px rgba(11,26,64,.07)">AO VIVO ✦ TURMA PEQUENA ✦ AO VIVO ✦ TURMA PEQUENA ✦</div>
+  <div class="marq" id="bM2" style="top:1300px;font-size:300px;-webkit-text-stroke:2px rgba(215,25,42,.10)">R$ 219 ✦ 8 AULAS ✦ R$ 219 ✦ 8 AULAS ✦</div>
+  <svg class="abs" width="1080" height="1920" style="left:0;top:0">
+    <path id="bS1" fill="#0B1A40"/><path id="bR1" stroke="#D7192A" stroke-width="10" fill="none"/><path id="bR2" stroke="rgba(11,26,64,.25)" stroke-width="3" fill="none"/>
   </svg>
+  <div id="partsB"></div>
+  <div id="confB"></div>
   <div class="abs" id="offTitle"><span id="liveDot"><i id="liveRing"></i></span><span class="w">Inglês</span><span class="w"> on-line</span><span class="w"> ao</span><span class="w"> vivo</span></div>
   <div class="card" id="offTurma">
-    <svg width="132" height="34" viewBox="0 0 132 34"><circle cx="17" cy="17" r="14" fill="#0B1A40"/><circle cx="50" cy="17" r="14" fill="#0B1A40"/><circle cx="83" cy="17" r="14" fill="#0B1A40"/><circle cx="116" cy="17" r="12.5" fill="none" stroke="#0B1A40" stroke-width="3" stroke-dasharray="5 4"/></svg>
+    <svg width="132" height="34" viewBox="0 0 132 34"><circle class="ic" cx="17" cy="17" r="14" fill="#0B1A40"/><circle class="ic" cx="50" cy="17" r="14" fill="#0B1A40"/><circle class="ic" cx="83" cy="17" r="14" fill="#0B1A40"/><circle class="ic" cx="116" cy="17" r="12.5" fill="none" stroke="#0B1A40" stroke-width="3" stroke-dasharray="5 4"/></svg>
     <span>Turma de 3 a 4 alunos</span></div>
   <div class="card" id="offAulas">
-    <svg width="64" height="64" viewBox="0 0 64 64"><rect x="4" y="10" width="56" height="50" rx="12" fill="none" stroke="#D7192A" stroke-width="5"/><rect x="4" y="10" width="56" height="16" rx="8" fill="#D7192A"/><rect x="16" y="2" width="6" height="16" rx="3" fill="#0B1A40"/><rect x="42" y="2" width="6" height="16" rx="3" fill="#0B1A40"/><circle cx="22" cy="42" r="5" fill="#0B1A40"/><circle cx="42" cy="42" r="5" fill="#0B1A40"/></svg>
-    <span>8 aulas em 4 semanas</span></div>
-  <div class="abs" id="offPreco"><i id="shine"></i><span style="position:relative">R$ 219 por aluno</span></div>
+    <svg id="calIco" width="64" height="64" viewBox="0 0 64 64"><rect x="4" y="10" width="56" height="50" rx="12" fill="none" stroke="#D7192A" stroke-width="5"/><rect x="4" y="10" width="56" height="16" rx="8" fill="#D7192A"/><rect x="16" y="2" width="6" height="16" rx="3" fill="#0B1A40"/><rect x="42" y="2" width="6" height="16" rx="3" fill="#0B1A40"/><circle cx="22" cy="42" r="5" fill="#0B1A40"/><circle cx="42" cy="42" r="5" fill="#0B1A40"/></svg>
+    <span><span id="cnt8">8</span> aulas em 4 semanas</span></div>
+  <div class="abs" id="precoRing"></div>
+  <div class="abs" id="offPreco"><i id="shine"></i>
+    <span style="position:relative">R$ <span class="dg" id="d1"></span><span class="dg" id="d2"></span><span class="dg" id="d3"></span> por aluno</span></div>
 </div></div>
 
-<!-- ===================== CENA C (CTA) ===================== -->
-<div class="scene navyBg" id="sceneC"><div class="cam" id="camC">
-  <div class="blob" id="blobC1" style="width:900px;height:900px;background:radial-gradient(circle,rgba(56,102,214,.35),rgba(56,102,214,0) 68%)"></div>
-  <svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs>
-    <pattern id="dotsC" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="rgba(255,255,255,.07)"/></pattern></defs>
-    <rect id="dotsRectC" x="-44" y="-44" width="1170" height="2010" fill="url(#dotsC)"/>
-    <path id="swC1" fill="#D7192A"/><path id="swC2" fill="#091433"/>
-    <path id="trail" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round"/>
+<!-- ===================== CENA C: CTA ===================== -->
+<div class="scene navyBase" id="sceneC"><div class="cam" id="camC">
+  <div class="blob" id="cB1" style="width:950px;height:950px;background:radial-gradient(circle,rgba(47,91,234,.55),rgba(47,91,234,0) 66%)"></div>
+  <div class="blob" id="cB2" style="width:760px;height:760px;background:radial-gradient(circle,rgba(215,25,42,.36),rgba(215,25,42,0) 66%)"></div>
+  <div class="marq" id="cM1" style="top:36px;font-size:230px;-webkit-text-stroke:2px rgba(255,255,255,.08)">TURMA ✦ DIRECT ✦ TURMA ✦ DIRECT ✦ TURMA ✦ DIRECT ✦</div>
+  <div class="marq" id="cM2" style="top:1290px;font-size:300px;-webkit-text-stroke:2px rgba(255,255,255,.07)">FEVEREIRO ✦ FEVEREIRO ✦ FEVEREIRO ✦</div>
+  <svg class="abs" width="1080" height="1920" style="left:0;top:0">
+    <path id="cS1" fill="#D7192A"/><path id="cS2" fill="#071131"/>
+    <path id="cR1" stroke="url(#ribA)" stroke-width="4" fill="none"/><path id="cR2" stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none"/>
+    <path id="trail" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round"/>
   </svg>
-  <div class="abs ctaL" id="cta1" style="top:452px"><span class="w">Mande</span><span id="chip"><span id="chipTxt"></span><i id="cursor"></i></span></div>
+  <div id="partsC"></div>
+  <div class="abs ctaL" id="cta1" style="top:452px"><span class="w">Mande</span><span id="chip"><i id="chipGlow"></i><span id="chipTxt"></span><i id="cursor"></i></span></div>
   <div class="abs ctaL" id="cta2" style="top:556px"><span class="w">no</span><span class="w"> Direct</span></div>
-  <svg class="abs" id="plane" width="96" height="96" viewBox="0 0 96 96" style="left:0;top:0">
-    <path d="M8 46 L88 10 L64 86 L46 58 Z" fill="#fff"/><path d="M46 58 L88 10 L34 52 Z" fill="#C9D3EA"/><path d="M46 58 L52 80 L58 66 Z" fill="#AEB9D6"/></svg>
-  <div class="abs sup" id="ctaInicio" style="left:0;width:1080px;top:684px;text-align:center;color:rgba(255,255,255,.9);font-weight:400">Início previsto para <b style="font-weight:600;color:#fff">fevereiro</b></div>
+  <div class="abs sup" id="ctaInicio" style="left:0;width:1080px;top:690px;text-align:center;color:rgba(255,255,255,.92);font-weight:400"><span class="w">Início</span><span class="w"> previsto</span><span class="w"> para</span><span class="w" style="font-weight:600;color:#fff"> fevereiro</span></div>
+  <svg class="abs" id="logoRing" viewBox="0 0 208 208"><circle cx="104" cy="104" r="100" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="10 12"/></svg>
   <!-- LOGO: espaço reservado 176×176 -->
   <div class="abs" id="logoSlot"><img src="assets/logo_placeholder.png" alt="Cena e Retomada"></div>
-  <div class="abs" id="ctaMarca" style="left:0;width:1080px;top:1000px;text-align:center;font-size:38px;font-weight:600;line-height:46px;letter-spacing:.04em">Cena e Retomada</div>
-  <svg class="abs" id="chev" width="56" height="36" viewBox="0 0 56 36" style="left:512px;top:1080px"><path d="M8 8 L28 26 L48 8" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+  <div class="abs" id="ctaMarca" style="left:0;width:1080px;top:1012px;text-align:center;font-size:38px;font-weight:600;line-height:46px;letter-spacing:.04em">Cena e Retomada</div>
+  <svg class="abs" id="chev" width="56" height="36" viewBox="0 0 56 36" style="left:512px;top:1086px"><path d="M8 8 L28 26 L48 8" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+  <svg class="abs" id="plane" width="96" height="96" viewBox="0 0 96 96" style="left:0;top:0"><path d="M8 46 L88 10 L64 86 L46 58 Z" fill="#fff"/><path d="M46 58 L88 10 L34 52 Z" fill="#C9D3EA"/><path d="M46 58 L52 80 L58 66 Z" fill="#AEB9D6"/></svg>
 </div></div>
 
-<!-- faixa da transição diagonal -->
-<div class="abs" id="wipeBand" style="left:0;top:-300px;width:90px;height:2600px;background:#D7192A;transform-origin:0 0"></div>
+<!-- transições -->
+<div class="abs" id="band1" style="left:0;top:-300px;width:260px;height:2600px;background:#D7192A;display:none"></div>
+<div class="abs" id="band2" style="left:0;top:-300px;width:150px;height:2600px;background:#FF4D5A;display:none"></div>
+<div class="abs" id="band3" style="left:0;top:-300px;width:90px;height:2600px;background:#0B1A40;display:none"></div>
+<svg class="abs" id="irisRing" width="1080" height="1920" style="left:0;top:0;display:none"><circle id="irisC" cx="540" cy="911" r="10" fill="none" stroke="#fff" stroke-width="6"/></svg>
+<div id="flash" class="fill" style="background:#fff;opacity:0;pointer-events:none"></div>
+<div id="grain"></div>
 </div>
 
 <script>
-// ====================== TIMELINE (s) — sincronizada com a locução ======================
-const DUR = 25.0;
+// ===================== TIMELINE (s) — casada com a locução =====================
+const DUR = 23.0, BEAT = 0.5;                // trilha a 120 BPM
 const T = {
-  hookSubOut: 2.85, typingIn: 1.45,
-  toScene: 2.95,                         // pergunta sobe, calendário entra
-  calIn: 3.00, step1: 3.15, step2: 6.35, ans1: 7.70, ansOut: 9.85,
-  step3: 10.00, roll: 10.00, calSwap: 10.30, ans2: 11.90, satMark: 12.30,
-  wipeB: 14.55, title: 15.00, turma: 15.80, aulas: 16.75, preco: 17.05, shine1: 17.55, shine2: 19.05,
-  irisC: 19.95, plane: 20.15, mande: 20.30, chip: 20.42, type0: 20.52, cta2: 20.95,
-  inicio: 21.45, logo: 21.95, marca: 22.15, chev: 22.45,
+  hookSub: 1.15, typingIn: 1.45, hookOut: 2.48,
+  toScene: 2.55, calIn: 2.58, step1: 2.70,
+  step2: 5.70, ans1: 6.30, ansOut: 8.20,
+  step3: 8.30, roll: 8.32, calSwap: 8.62, ans2: 9.90, satMark: 11.15,
+  wipeB: 11.92, title: 12.15, turma: 13.10, aulas: 14.85, preco: 16.55, shine1: 17.15, shine2: 18.35,
+  irisC: 19.05, mande: 19.12, chip: 19.22, type0: 19.30, cta2: 19.70, inicio: 20.05, plane: 19.85,
+  logo: 20.95, marca: 21.10, chev: 21.35,
 };
-// ====================== easing ======================
-const cl = (x,a=0,b=1)=>Math.min(Math.max(x,a),b);
-const eOut = x => 1-Math.pow(1-cl(x),3);
-const eIO  = x => { x=cl(x); return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; };
-const eBack= (x,s=1.6) => { x=cl(x); const c=s+1; return 1+c*Math.pow(x-1,3)+s*Math.pow(x-1,2); };
-const spring=(dt,w=15,z=0.55)=>{ if(dt<=0) return 0; const wd=w*Math.sqrt(1-z*z); return 1-Math.exp(-z*w*dt)*(Math.cos(wd*dt)+z*w/wd*Math.sin(wd*dt)); };
-const $ = id => document.getElementById(id);
-const S = (el, o, tr) => { el.style.opacity = (+o).toFixed(3); el.style.transform = tr; };
+// ===================== easing / utilidades =====================
+const cl=(x,a=0,b=1)=>Math.min(Math.max(x,a),b);
+const eOut=x=>1-Math.pow(1-cl(x),3);
+const eIn=x=>Math.pow(cl(x),3);
+const eIO=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+const eBack=(x,s=1.6)=>{x=cl(x);const c=s+1;return 1+c*Math.pow(x-1,3)+s*Math.pow(x-1,2);};
+const spring=(dt,w=15,z=.55)=>{if(dt<=0)return 0;const wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*dt)*(Math.cos(wd*dt)+z*w/wd*Math.sin(wd*dt));};
+const $=id=>document.getElementById(id);
+const S=(el,o,tr)=>{el.style.opacity=(+o).toFixed(3);el.style.transform=tr;};
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+const beat=t=>Math.exp(-((t%BEAT+BEAT)%BEAT)/0.11);   // pulso que decai a cada batida
 
-// entrada "pop" (balões/chips): escala com mola a partir da origem
-function pop(el, t, t0, out=1e9, outDur=.18){
-  if (t < t0) return S(el,0,'scale(.6)');
-  const s = 0.55 + 0.45*spring(t-t0, 16, .52);
-  let o = cl((t-t0)/.12);
-  let extra = '';
-  if (t >= out){ const q = cl((t-out)/outDur); o *= 1-q; extra = ` translateY(${-30*eOut(q)}px)`; }
-  S(el, o, `scale(${s.toFixed(4)})` + extra);
+function pop(el,t,t0,out=1e9,outDur=.16){
+  if(t<t0) return S(el,0,'scale(.5)');
+  const s=.5+.5*spring(t-t0,17,.5); let o=cl((t-t0)/.1), ex='';
+  if(t>=out){const q=cl((t-out)/outDur);o*=1-q;ex=` translateY(${-40*eOut(q)}px) scale(${1-.1*q})`;}
+  S(el,o,`scale(${s.toFixed(4)})`+ex);
 }
-// entrada de palavras (sobe + fade, escalonadas)
-function words(container, t, t0, stagger=.07, dur=.32){
-  [...container.querySelectorAll('.w')].forEach((w,i)=>{
-    const p = (t - t0 - i*stagger)/dur;
-    const y = 34*(1-eBack(p,1.2));
-    w.style.opacity = cl(p*1.6).toFixed(3);
-    w.style.transform = `translateY(${y.toFixed(2)}px)`;
-  });
+function words(c,t,t0,st=.06,dur=.3){
+  c.querySelectorAll('.w').forEach((w,i)=>{const p=(t-t0-i*st)/dur;
+    w.style.opacity=cl(p*1.8).toFixed(3);
+    w.style.transform=`translateY(${(40*(1-eBack(p,1.3))).toFixed(2)}px) rotate(${(6*(1-eOut(p))).toFixed(2)}deg)`;});
 }
-// subida suave com fade
-function rise(el, t, t0, out=1e9, dy=40, dur=.4){
-  if (t < t0) return S(el,0,`translateY(${dy}px)`);
-  const p = eBack((t-t0)/dur,1.1); let o = cl((t-t0)/.2);
-  let y = dy*(1-p);
-  if (t >= out){ const q=cl((t-out)/.18); o*=1-q; y -= 24*eOut(q); }
-  S(el, o, `translateY(${y.toFixed(2)}px)`);
+function rise(el,t,t0,out=1e9,dy=40,dur=.35){
+  if(t<t0) return S(el,0,`translateY(${dy}px)`);
+  let o=cl((t-t0)/.18), y=dy*(1-eBack((t-t0)/dur,1.2));
+  if(t>=out){const q=cl((t-out)/.16);o*=1-q;y-=30*eOut(q);}
+  S(el,o,`translateY(${y.toFixed(2)}px)`);
 }
-// faixa curva da marca, ondulando
-function swoosh(t, idFill, idDark, idLine, off=0){
-  const a = Math.sin(t*0.9+off)*22, b = Math.cos(t*0.7+off)*18;
-  const y0 = 1780+a, c1 = 1640+b, c2 = 1560-a*.6, y1 = 1470+b*.8;
-  $(idFill).setAttribute('d', `M-80 ${y0} C 260 ${c1} 640 ${c2} 1160 ${y1} L 1160 ${y1+92} C 660 ${c2+82} 300 ${c1+82} -80 ${y0+92} Z`);
-  if (idDark) $(idDark).setAttribute('d', `M-80 ${y0+92} C 300 ${c1+82} 660 ${c2+82} 1160 ${y1+92} L 1160 2000 L -80 2000 Z`);
-  if (idLine) $(idLine).setAttribute('d', `M-80 ${y0-30} C 260 ${c1-30} 640 ${c2-30} 1160 ${y1-30}`);
+function cam(el,t,t0,punchAt=[],base=.03,len=8){
+  const p=cl((t-t0)/len);
+  let s=1+base*eIO(p)+.010*beat(t);
+  punchAt.forEach(pt=>{ if(t>=pt) s+=.045*(1-eOut((t-pt)/.45)); });
+  const x=Math.sin(t*.7)*7, y=Math.cos(t*.55)*6, r=Math.sin(t*.45)*.5;
+  el.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${r.toFixed(3)}deg) scale(${s.toFixed(4)})`;
 }
-// câmera: zoom lento + "punch" na entrada da cena
-function cam(el, t, t0, t1, punch=.05){
-  const p = cl((t-t0)/(t1-t0));
-  const s = 1 + 0.03*eIO(p) + punch*(1-eOut((t-t0)/.55));
-  const x = Math.sin(t*0.6)*4, y = Math.cos(t*0.5)*4;
-  el.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${s.toFixed(4)})`;
+function swoosh(t,f,d,off=0){
+  const a=Math.sin(t*1.3+off)*34,b=Math.cos(t*1.05+off)*28;
+  const y0=1790+a,c1=1630+b,c2=1560-a*.7,y1=1460+b*.8;
+  $(f).setAttribute('d',`M-80 ${y0} C 260 ${c1} 640 ${c2} 1160 ${y1} L 1160 ${y1+96} C 660 ${c2+86} 300 ${c1+86} -80 ${y0+96} Z`);
+  if(d) $(d).setAttribute('d',`M-80 ${y0+96} C 300 ${c1+86} 660 ${c2+86} 1160 ${y1+96} L 1160 2000 L -80 2000 Z`);
 }
+function ribbon(id,t,base,amp,k,sp,ph){
+  let d=''; for(let i=0;i<=44;i++){const x=-40+i*26; const y=base+amp*Math.sin(k*x/1080*Math.PI*2+t*sp+ph)+amp*.35*Math.sin(2.3*k*x/1080*Math.PI*2-t*sp*1.3);
+    d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);} $(id).setAttribute('d',d);
+}
+function blobs(ids,t,paths){ ids.forEach((id,i)=>{const p=paths[i];
+  $(id).style.transform=`translate(${(p[0]+Math.sin(t*p[2]+i)*p[4]).toFixed(1)}px,${(p[1]+Math.cos(t*p[3]+i*1.7)*p[4]).toFixed(1)}px) scale(${(1+.12*Math.sin(t*.9+i)).toFixed(3)})`;}); }
+function marq(id,t,v,off=0){ $(id).style.transform=`translateX(${(off+((t*v)%1400)-(v>0?1400:0)).toFixed(1)}px)`; }
 
-let W1, W2a, W2b; // larguras medidas para o balão da pergunta
-const sparks = [];
+// partículas e confete (determinísticos)
+const parts={A:[],B:[],C:[]};
+function makeParts(key,host,n,colors){ for(let i=0;i<n;i++){const d=document.createElement('div');const s=2+rnd()*6;
+  d.style.cssText=`position:absolute;left:0;top:0;width:${s}px;height:${s}px;border-radius:50%;background:${colors[i%colors.length]}`;
+  $(host).appendChild(d); parts[key].push({d,x:rnd()*1080,y:rnd()*1920,v:20+rnd()*60,ph:rnd()*6,sw:10+rnd()*30});} }
+function drawParts(key,t){ parts[key].forEach(p=>{const y=((p.y-p.v*t)%1920+1920)%1920; const x=p.x+Math.sin(t*.8+p.ph)*p.sw;
+  p.d.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; p.d.style.opacity=(.25+.6*Math.abs(Math.sin(t*1.7+p.ph))).toFixed(2);}); }
+const bursts=[];
+function makeBurst(host,t0,x,y,n,colors){ const b={t0,x,y,ps:[]}; for(let i=0;i<n;i++){const d=document.createElement('div');d.className='conf';d.style.background=colors[i%colors.length];
+  $(host).appendChild(d); const a=-Math.PI/2+(rnd()-.5)*2.4, v=700+rnd()*700; b.ps.push({d,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:rnd()*720-360,s:.6+rnd()*.7});} bursts.push(b); }
+function drawBursts(t){ bursts.forEach(b=>{const dt=t-b.t0; b.ps.forEach(p=>{ if(dt<0||dt>1.3){p.d.style.opacity=0;return;}
+  const x=b.x+p.vx*dt, y=b.y+p.vy*dt+900*dt*dt; p.d.style.opacity=(1-cl((dt-.7)/.6)).toFixed(3);
+  p.d.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(p.r*dt).toFixed(1)}deg) scale(${p.s.toFixed(2)},${(p.s*Math.cos(dt*12+p.r)).toFixed(2)})`;});}); }
+
+let W1,W2a,W2b,grainURL,SW=[];
 function init(){
-  W1 = $('qL1').getBoundingClientRect().width;
-  W2a = $('qL2a').getBoundingClientRect().width;
-  W2b = $('qL2b').getBoundingClientRect().width;
-  for (let i=0;i<10;i++){ const s=document.createElement('div'); s.className='spark';
-    s.innerHTML='<svg width="18" height="18" viewBox="-22 -22 44 44"><path d="M0-20C2-6 6-2 20 0 6 2 2 6 0 20-2 6-6 2-20 0-6-2-2-6 0-20Z" fill="'+(i%2?'#FFD6DA':'#fff')+'"/></svg>';
-    $('sparks').appendChild(s); sparks.push(s); }
+  SW=['st1','st2','st3'].map(id=>$(id).getBoundingClientRect().width);
+  W1=$('qL1').getBoundingClientRect().width; W2a=$('qL2a').getBoundingClientRect().width; W2b=$('qL2b').getBoundingClientRect().width;
+  makeParts('A','partsA',34,['#ffffff','#FF8A93','#9DB6FF']); makeParts('B','partsB',26,['#D7192A','#0B1A40','#FF8A93']); makeParts('C','partsC',34,['#ffffff','#FF8A93','#9DB6FF']);
+  makeBurst('confA',T.ans1+.05,560,960,22,['#FFFFFF','#FF4D5A','#F6F3EB','#7FA2FF']);
+  makeBurst('confA',T.satMark,640,1060,24,['#FFFFFF','#FF4D5A','#F6F3EB','#7FA2FF']);
+  makeBurst('confB',T.preco+.25,540,900,26,['#D7192A','#0B1A40','#FF8A93','#F2C14E']);
+  // dígitos do preço (rolagem tipo letreiro)
+  [['d1',2],['d2',1],['d3',9]].forEach(([id,dg])=>{ $(id).textContent=String(dg); const w=$(id).getBoundingClientRect().width;
+    let h=''; for(let k=0;k<20;k++) h+=`<span>${k%10}</span>`; $(id).innerHTML=h; $(id).style.width=w+'px'; });
+  // granulado de filme
+  const c=document.createElement('canvas'); c.width=c.height=256; const g=c.getContext('2d'); const im=g.createImageData(256,256);
+  for(let i=0;i<im.data.length;i+=4){const v=rnd()*255; im.data[i]=im.data[i+1]=im.data[i+2]=v; im.data[i+3]=255;} g.putImageData(im,0,0);
+  $('grain').style.backgroundImage=`url(${c.toDataURL()})`;
 }
 
 function renderAt(t){
-  // -------- visibilidade das cenas / transições --------
-  const wipeP = cl((t - T.wipeB)/.55);                 // diagonal: A → B
-  const edge = -500 + 2200*eIO(wipeP);                  // borda superior da diagonal
-  $('sceneA').style.display = wipeP >= 1 ? 'none' : 'block';
-  const sb = $('sceneB');
-  if (t < T.wipeB) sb.style.display='none';
-  else { sb.style.display='block'; sb.style.clipPath = wipeP>=1 ? 'none' : `polygon(-600px 0, ${edge}px 0, ${edge-420}px 1920px, -600px 1920px)`; }
-  const band = $('wipeBand');
-  if (wipeP > 0 && wipeP < 1){ band.style.display='block'; band.style.transform = `translateX(${edge}px) rotate(12.35deg)`; }
-  else band.style.display='none';
+  const f=Math.floor(t*90); $('grain').style.backgroundPosition=`${(f*37)%256}px ${(f*91)%256}px`;
+  // ---------- transições ----------
+  const wp=(t-T.wipeB)/.6;                       // 3 faixas diagonais
+  const bandX=(dt)=>-700+2300*eIO(cl(dt/.6));
+  [['band1',0],['band2',.06],['band3',.12]].forEach(([id,d])=>{const el=$(id); const p=(t-T.wipeB-d)/.6;
+    if(p>0&&p<1){el.style.display='block'; el.style.transform=`translateX(${bandX(t-T.wipeB-d)}px) rotate(14deg)`;} else el.style.display='none';});
+  const edge=bandX(t-T.wipeB-.12)+40;
+  const sa=$('sceneA'), sb=$('sceneB'), sc=$('sceneC');
+  sa.style.display = (t-T.wipeB-.12)/.6>=1 ? 'none':'block';
+  if(t<T.wipeB) sb.style.display='none';
+  else {sb.style.display='block'; sb.style.clipPath=(t-T.wipeB-.12)/.6>=1?'none':`polygon(-900px 0, ${edge+250}px 0, ${edge-480}px 1920px, -900px 1920px)`;}
+  const ip=cl((t-T.irisC)/.5);
+  if(t<T.irisC) sc.style.display='none';
+  else {sc.style.display='block'; sc.style.clipPath=ip>=1?'none':`circle(${(2300*eIO(ip)).toFixed(1)}px at 540px 911px)`;}
+  if(ip>=1) sb.style.display='none';
+  const ir=$('irisRing'); if(t>=T.irisC&&t<T.irisC+.7){ir.style.display='block'; const q=cl((t-T.irisC)/.7); $('irisC').setAttribute('r',(20+2300*eOut(q)).toFixed(1)); ir.style.opacity=(1-q).toFixed(3);} else ir.style.display='none';
+  // flash suave nas viradas
+  let fl=0; [T.toScene,T.wipeB+.5,T.irisC+.15].forEach(x=>{ if(t>=x) fl=Math.max(fl,.18*(1-cl((t-x)/.25))); }); $('flash').style.opacity=fl.toFixed(3);
 
-  const irisP = cl((t - T.irisC)/.5);                   // círculo: B → C
-  const sc = $('sceneC');
-  if (t < T.irisC) sc.style.display='none';
-  else { sc.style.display='block'; sc.style.clipPath = irisP>=1 ? 'none' : `circle(${(2300*eIO(irisP)).toFixed(1)}px at 540px 910px)`; }
-  if (irisP >= 1) sb.style.display='none';
+  // ================= CENA A =================
+  if(sa.style.display!=='none'){
+    cam($('camA'),t,0,[T.toScene,T.step2,T.step3],.05,11.9);
+    blobs(['aB1','aB2','aB3'],t,[[-260,40,.5,.42,170],[500,900,.38,.5,170],[300,420,.6,.33,200]]);
+    marq('aM1',t,-90); marq('aM2',t,70);
+    swoosh(t,'aS1','aS2'); ribbon('aR1',t,1450,40,1.2,1.6,0); ribbon('aR2',t,1410,30,.9,1.1,2); ribbon('aR3',t,1500,26,1.6,2.0,4);
+    drawParts('A',t);
+    $('bigQ').style.transform=`rotate(${(12+Math.sin(t*.6)*8).toFixed(2)}deg) scale(${(1+.03*beat(t)).toFixed(3)})`;
+    $('bigQ').style.opacity = (1-cl((t-T.toScene)/.4)).toFixed(3);
 
-  // ===================== CENA A =====================
-  if ($('sceneA').style.display !== 'none'){
-    cam($('camA'), t, 0, 2.95, 0.0);
-    if (t >= T.toScene) cam($('camA'), t, T.toScene, 14.6, .035);
-    $('blobA1').style.transform = `translate(${-180+Math.sin(t*.35)*120}px,${120+Math.cos(t*.3)*90}px)`;
-    $('blobA2').style.transform = `translate(${520+Math.cos(t*.28)*120}px,${900+Math.sin(t*.4)*120}px)`;
-    $('dotsRectA').setAttribute('transform', `translate(0,${(-(t*14)%44).toFixed(2)})`);
-    swoosh(t,'swA1','swA2','swA3');
-    document.querySelectorAll('#sceneA .twinkle').forEach((s,i)=>{ const k=.55+.45*Math.sin(t*2.2+i*2.1); s.style.transform=`scale(${(.6+.4*k).toFixed(3)}) rotate(${(t*20+i*30).toFixed(1)}deg)`; s.style.opacity=(.35+.6*k).toFixed(3); });
-
-    // pergunta: presente desde o 1º quadro; sobe com mola na cena
-    const up = spring(t - T.toScene, 13, .62);
-    const qTop = 690 - 92*up;
-    const q = $('qBub'); q.style.top = qTop.toFixed(2)+'px';
-    q.style.transform = `translateY(${(Math.sin(t*1.6)*3).toFixed(2)}px)`;
-    // troca "on Friday?" → "this weekend?" (rolagem)
-    const rp = eBack((t - T.roll)/.42, 1.2), rq = cl((t-T.roll)/.42);
-    const ra = cl((t-T.roll)/.2), rb = eBack((t-T.roll-.14)/.36,1.3);
-    $('qL2a').style.transform = `translateY(${(-110*ra*ra).toFixed(2)}%)`; $('qL2a').style.opacity = (1-ra).toFixed(3);
-    $('qL2b').style.transform = `translateY(${(110-110*rb).toFixed(2)}%)`; $('qL2b').style.opacity = cl((t-T.roll-.14)/.12).toFixed(3);
-    const w2 = W2a + (W2b-W2a)*eOut(rq);
-    q.style.width = (Math.max(W1, w2) + 80).toFixed(1) + 'px';
-    $('mkFri').style.backgroundSize = `${(100*eOut((t-.25)/.35)).toFixed(1)}% 42%`;
-    $('mkWk').style.backgroundSize = `${(100*eOut((t-T.calSwap)/.35)).toFixed(1)}% 42%`;
+    // pergunta
+    const up=spring(t-T.toScene,13,.6), q=$('qBub');
+    q.style.top=(690-92*up).toFixed(2)+'px';
+    q.style.transform=`translateY(${(Math.sin(t*1.9)*4).toFixed(2)}px) rotate(${(Math.sin(t*1.3)*.6).toFixed(2)}deg)`;
+    // ondinha nas letras de "Friday" (o 1º quadro já mostra tudo)
+    $('mkFri').querySelectorAll('.L').forEach((L,i)=>{const p=t-.45-i*.06; const y=p>0&&p<.5?-16*Math.sin(p/.5*Math.PI):0; L.style.display='inline-block'; L.style.transform=`translateY(${y.toFixed(2)}px)`;});
+    $('mkFri').style.backgroundSize=`${(100*eOut((t-.2)/.3)).toFixed(1)}% 42%`;
+    // pulso do "Friday" junto com a sexta no calendário
+    const fp=(t>=T.calIn+.35&&t<T.calIn+.9)?Math.sin(cl((t-T.calIn-.35)/.55)*Math.PI):0;
+    $('mkFri').style.transform=`scale(${(1+.08*fp).toFixed(3)})`;
+    // troca Friday → weekend
+    const ra=cl((t-T.roll)/.18), rb=eBack((t-T.roll-.12)/.34,1.4);
+    $('qL2a').style.transform=`translateY(${(-110*ra*ra).toFixed(2)}%)`; $('qL2a').style.opacity=(1-ra).toFixed(3);
+    $('qL2b').style.transform=`translateY(${(110-110*rb).toFixed(2)}%)`; $('qL2b').style.opacity=cl((t-T.roll-.12)/.1).toFixed(3);
+    q.style.width=(Math.max(W1,W2a+(W2b-W2a)*eOut(cl((t-T.roll)/.35)))+80).toFixed(1)+'px';
+    $('mkWk').style.backgroundSize=`${(100*eOut((t-T.calSwap)/.3)).toFixed(1)}% 42%`;
 
     // gancho
-    rise($('hookSub'), t, -1, T.hookSubOut);
-    if (t < 0) {}
-    pop($('typing'), t, T.typingIn, T.hookSubOut);
-    $('typing').querySelectorAll('i').forEach((d,i)=>{ d.style.transform=`translateY(${(-9*Math.max(0,Math.sin((t*7)-i*0.9))).toFixed(2)}px)`; d.style.opacity=(.55+.45*Math.max(0,Math.sin(t*7-i*.9))).toFixed(2); });
+    rise($('hookSub'),t,T.hookSub,T.hookOut); words($('hookSub'),t,T.hookSub,.07);
+    pop($('typing'),t,T.typingIn,T.hookOut);
+    $('typing').querySelectorAll('i').forEach((d,i)=>{const s=Math.max(0,Math.sin(t*8-i*.9)); d.style.transform=`translateY(${(-10*s).toFixed(2)}px)`; d.style.opacity=(.5+.5*s).toFixed(2);});
 
-    // calendário: cai com mola, colunas em cascata
-    const cs = spring(t - T.calIn, 14, .55);
-    S($('cal'), cl((t-T.calIn)/.15), `translateY(${(-60*(1-cs)).toFixed(2)}px) scale(${(.92+.08*cs).toFixed(4)})`);
-    document.querySelectorAll('#cal .col').forEach((c,i)=>{ const p=spring(t-T.calIn-.08-i*.035,18,.5); c.style.transform=`translateY(${(24*(1-p)).toFixed(2)}px)`; c.style.opacity=cl((t-T.calIn-.08-i*.035)/.12).toFixed(2); });
-    const colW=117.14, x0=4*colW+8, x1=5*colW+8;
-    const sw = spring(t - T.calSwap, 16, .5);
-    const pillIn = spring(t - T.calIn - .3, 16, .45);
-    $('calPill').style.left = (t < T.calSwap ? x0 : x0+(x1-x0)*sw).toFixed(2)+'px';
-    $('calPill').style.transform = `scale(${pillIn.toFixed(4)})`;
-    const sat = t >= T.calSwap + .08;
-    $('colSex').classList.toggle('on', !sat && pillIn > .5); $('colSab').classList.toggle('on', sat);
-    // faíscas no sábado
-    sparks.forEach((s,i)=>{ const p = (t - T.calSwap - .08)/.7;
-      if (p<=0||p>=1){ s.style.opacity=0; return; }
-      const ang = i/sparks.length*Math.PI*2 + .3, r = 40 + 120*eOut(p);
-      s.style.left = (x1+50 + Math.cos(ang)*r).toFixed(1)+'px'; s.style.top = (68 + Math.sin(ang)*r*.8).toFixed(1)+'px';
-      s.style.opacity = (1-p).toFixed(3); s.style.transform=`scale(${(1.3-p).toFixed(3)}) rotate(${(p*180).toFixed(1)}deg)`; });
+    // calendário
+    const cs=spring(t-T.calIn,14,.5);
+    S($('cal'),cl((t-T.calIn)/.12),`translateY(${(-80*(1-cs)).toFixed(2)}px) rotate(${(-4*(1-cs)).toFixed(2)}deg)`);
+    document.querySelectorAll('#cal .col').forEach((c,i)=>{const d=t-T.calIn-.1-i*.04; const p=spring(d,18,.45);
+      const bob=t>T.calIn+1?-4*beat(t+i*.07)*(i===4||i===5?1.5:.6):0;
+      c.style.transform=`translateY(${(30*(1-p)+bob).toFixed(2)}px) scaleY(${cl(.2+.8*p,0,1.2).toFixed(3)})`; c.style.opacity=cl(d/.1).toFixed(2);});
+    const colW=117.14,x0=4*colW+8,x1=5*colW+8, sw=spring(t-T.calSwap,15,.45), pin=spring(t-T.calIn-.35,16,.42);
+    const px=(t<T.calSwap?x0:x0+(x1-x0)*sw);
+    $('calPill').style.left=px.toFixed(2)+'px'; $('calPill').style.transform=`scale(${(pin*(1+.06*beat(t))).toFixed(4)})`;
+    // anel que pulsa a partir do dia destacado
+    const rt=t>=T.calSwap? t-T.calSwap : t-T.calIn-.35; const rp=cl(rt/.7);
+    $('calRing').style.left=px.toFixed(2)+'px'; $('calRing').style.opacity=(rt>0?(1-rp)*.9:0).toFixed(3); $('calRing').style.transform=`scale(${(1+.6*eOut(rp)).toFixed(3)})`;
+    const sat=t>=T.calSwap+.08; $('colSex').classList.toggle('on',!sat&&pin>.5); $('colSab').classList.toggle('on',sat);
 
-    // etapas
-    [['step1',T.step1,T.step2-.1],['step2',T.step2,T.step3-.08],['step3',T.step3,99]].forEach(([id,a,b])=>{
-      const el=$(id); if (t<a){S(el,0,'translateX(-40px)');return;}
-      const p=spring(t-a,16,.6); let o=cl((t-a)/.15); let x=-40*(1-p);
-      if (t>=b){ const q=cl((t-b)/.14); o*=1-q; x+=30*q; }
-      S(el,o,`translateX(${x.toFixed(2)}px)`);
-    });
+    // etapa: número gira e texto troca
+    const ch=$('chipStep'); if(t<T.step1) S(ch,0,'translateX(-60px)'); else {const p=spring(t-T.step1,16,.6); S(ch,cl((t-T.step1)/.12),`translateX(${(-60*(1-p)).toFixed(2)}px)`);}
+    const nOld = t<T.step3? '1':'2', nNew = t<T.step3? '2':'3', nt = t<T.step3? T.step2 : T.step3;
+    const np=eBack((t-nt)/.35,1.5); $('nA').textContent=nOld; $('nB').textContent=nNew;
+    $('nA').style.transform=`translateY(${(-52*cl((t-nt)/.2)).toFixed(1)}px)`; $('nB').style.transform=`translateY(${(52-52*np).toFixed(1)}px)`;
+    if(t<T.step2){$('nA').textContent='1'; $('nA').style.transform='none'; $('nB').style.transform='translateY(52px)';}
+    const wA = t<T.step3 ? SW[0] : SW[1], wB = t<T.step3 ? SW[1] : SW[2], wt = t<T.step3 ? T.step2 : T.step3;
+    $('stBox').style.width = (t<T.step2 ? SW[0] : wA + (wB-wA)*eOut((t-wt)/.3)).toFixed(1)+'px';
+    [['st1',T.step1,T.step2],['st2',T.step2,T.step3],['st3',T.step3,99]].forEach(([id,a,b])=>{const el=$(id);
+      if(t<a||t>=b+.16){el.style.opacity=0;return;} let o=cl((t-a)/.15), y=30*(1-eBack((t-a)/.3,1.3)); if(t>=b){const q=cl((t-b)/.16); o*=1-q; y=-26*q;}
+      S(el,o,`translateY(${y.toFixed(2)}px)`);});
 
     // respostas
-    pop($('a1'), t, T.ans1, T.ansOut); words($('a1'), t, T.ans1+.06);
-    pop($('a2'), t, T.ans2);           words($('a2'), t, T.ans2+.06, .09);
-    const on = t >= T.satMark, sp = spring(t-T.satMark,18,.45);
-    $('mkSat').style.background = on ? '#fff' : 'transparent';
-    $('mkSat').style.color = on ? '#D7192A' : '#fff';
-    $('mkSat').style.transform = on ? `scale(${(1+0.18*(1-sp)).toFixed(4)}) rotate(${(-3*(1-sp)).toFixed(2)}deg)` : 'none';
-    ['a1','a2'].forEach((id,i)=>{ const el=$(id); el.style.transform += ` translateY(${(Math.sin(t*1.8+i)*3).toFixed(2)}px)`; });
+    pop($('a1'),t,T.ans1,T.ansOut); words($('a1'),t,T.ans1+.05);
+    pop($('a2'),t,T.ans2); words($('a2'),t,T.ans2+.05,.08);
+    const on=t>=T.satMark, spp=spring(t-T.satMark,18,.42);
+    $('mkSat').style.background=on?'#fff':'transparent'; $('mkSat').style.color=on?'#D7192A':'#fff';
+    $('mkSat').style.transform=on?`scale(${(1+.22*(1-spp)).toFixed(4)}) rotate(${(-4*(1-spp)).toFixed(2)}deg)`:'none';
+    ['a1','a2'].forEach((id,i)=>{$(id).style.transform+=` translateY(${(Math.sin(t*2+i)*4).toFixed(2)}px) rotate(${(Math.sin(t*1.5+i)*.7).toFixed(2)}deg)`;});
+    drawBursts(t);
   }
 
-  // ===================== CENA B — oferta =====================
-  if (sb.style.display !== 'none'){
-    cam($('camB'), t, T.wipeB+.2, T.irisC, .04);
-    $('dotsRectB').setAttribute('transform', `translate(0,${(-(t*14)%44).toFixed(2)})`);
-    swoosh(t,'swB1',null,null,1.3);
-    $('swB2').setAttribute('d', $('swB1').getAttribute('d').split(' L')[0]);
-    words($('offTitle'), t, T.title, .08);
-    const ld = cl((t-T.title)/.2); $('liveDot').style.opacity = ld;
-    const rp = ((t - T.title) % 1.2)/1.2; $('liveRing').style.transform=`scale(${(1+1.4*rp).toFixed(3)})`; $('liveRing').style.opacity=(t>T.title? (1-rp)*.8:0).toFixed(3);
-    [['offTurma',T.turma],['offAulas',T.aulas]].forEach(([id,a])=>{ const el=$(id);
-      if (t<a){S(el,0,'translateX(120px)');return;} const p=spring(t-a,14,.62);
-      S(el, cl((t-a)/.15), `translateX(${(120*(1-p)).toFixed(2)}px) translateY(${(Math.sin(t*1.5+a)*2.5).toFixed(2)}px)`); });
+  // ================= CENA B: oferta =================
+  if(sb.style.display!=='none'){
+    cam($('camB'),t,T.wipeB+.3,[T.wipeB+.45,T.preco],.04,7);
+    blobs(['bB1','bB2'],t,[[400,820,.45,.4,180],[-200,200,.35,.5,160]]);
+    marq('bM1',t,-90); marq('bM2',t,80);
+    swoosh(t,'bS1',null,1.3); ribbon('bR1',t,1440,36,1.1,1.6,1); ribbon('bR2',t,1400,26,.8,1.2,3);
+    drawParts('B',t);
+    words($('offTitle'),t,T.title,.08);
+    const ld=cl((t-T.title)/.2); $('liveDot').style.opacity=ld; const lr=((t-T.title)%1)/1;
+    $('liveRing').style.transform=`scale(${(1+1.6*lr).toFixed(3)})`; $('liveRing').style.opacity=(t>T.title?(1-lr)*.8:0).toFixed(3);
+    [['offTurma',T.turma,1],['offAulas',T.aulas,-1]].forEach(([id,a,dir])=>{const el=$(id);
+      if(t<a){S(el,0,`translateX(${160*dir}px)`);return;} const p=spring(t-a,14,.55);
+      S(el,cl((t-a)/.14),`translateX(${(160*dir*(1-p)).toFixed(2)}px) rotate(${(3*dir*(1-p)).toFixed(2)}deg) translateY(${(Math.sin(t*1.8+a)*3.5).toFixed(2)}px)`);});
+    document.querySelectorAll('#offTurma .ic').forEach((c,i)=>{const p=spring(t-T.turma-.15-i*.09,18,.45); c.style.transformOrigin=`${17+i*33}px 17px`; c.style.transform=`scale(${p.toFixed(3)})`;});
+    $('cnt8').textContent = t<T.aulas ? '1' : String(Math.max(1,Math.min(8,Math.round(1+7*eOut((t-T.aulas-.05)/.5)))));
+    $('calIco').style.transform=`rotate(${(t>T.aulas?Math.sin((t-T.aulas)*9)*10*Math.exp(-(t-T.aulas)*3):0).toFixed(2)}deg)`;
     const pr=$('offPreco');
-    if (t<T.preco) S(pr,0,'scale(.5)'); else { const p=spring(t-T.preco,15,.45); S(pr, cl((t-T.preco)/.12), `scale(${(.5+.5*p).toFixed(4)})`); }
-    const sh = t<T.shine2 ? (t-T.shine1)/.6 : (t-T.shine2)/.6;
-    $('shine').style.transform = `translateX(${(-200 + 1100*cl(sh)).toFixed(1)}px) skewX(-20deg)`;
+    if(t<T.preco) S(pr,0,'scale(.4)'); else {const p=spring(t-T.preco,15,.42); S(pr,cl((t-T.preco)/.1),`scale(${(.4+.6*p+.02*beat(t)).toFixed(4)})`);}
+    [['d1',2,0],['d2',1,.08],['d3',9,.16]].forEach(([id,dg,dl])=>{const p=eBack((t-T.preco-.05-dl)/.55,1.1); const idx=(10+dg)*p;
+      $(id).firstElementChild.style.marginTop=(-86*idx).toFixed(1)+'px';});
+    const rr=cl((t-T.preco-.2)/.8); $('precoRing').style.opacity=(t>T.preco+.2?(1-rr)*.8:0).toFixed(3); $('precoRing').style.transform=`scale(${(1+.18*eOut(rr)).toFixed(3)},${(1+.5*eOut(rr)).toFixed(3)})`;
+    const sh=t<T.shine2?(t-T.shine1)/.55:(t-T.shine2)/.55; $('shine').style.transform=`translateX(${(-220+1200*cl(sh)).toFixed(1)}px) skewX(-20deg)`;
+    drawBursts(t);
   }
 
-  // ===================== CENA C — CTA =====================
-  if (sc.style.display !== 'none'){
-    cam($('camC'), t, T.irisC, DUR, .05);
-    $('blobC1').style.transform = `translate(${-120+Math.sin(t*.35)*120}px,${80+Math.cos(t*.3)*90}px)`;
-    $('dotsRectC').setAttribute('transform', `translate(0,${(-(t*14)%44).toFixed(2)})`);
-    swoosh(t,'swC1','swC2',null,2.2);
-    // avião de papel em arco até o lado de "Direct"
-    const pp = eIO((t - T.plane)/.95);
-    const P0={x:60,y:1320}, P1={x:120,y:520}, P2={x:792,y:640};
-    const bz = (u)=>({x:(1-u)*(1-u)*P0.x+2*(1-u)*u*P1.x+u*u*P2.x, y:(1-u)*(1-u)*P0.y+2*(1-u)*u*P1.y+u*u*P2.y});
-    const pt = bz(pp), pt2 = bz(Math.min(1,pp+.02));
-    const ang = Math.atan2(pt2.y-pt.y, pt2.x-pt.x)*180/Math.PI + 22;
-    const bob = pp>=1 ? Math.sin((t-T.plane)*2.4)*6 : 0;
-    $('plane').style.opacity = t < T.plane ? 0 : 1;
-    $('plane').style.transform = `translate(${(pt.x-48).toFixed(1)}px,${(pt.y-48+bob).toFixed(1)}px) rotate(${(pp>=1? 18+Math.sin(t*2.4)*4 : ang).toFixed(1)}deg) scale(${(.6+.4*pp).toFixed(3)})`;
-    let d=''; const n=Math.floor(pp*40); for(let i=0;i<=n;i++){const q=bz(i/40); d+=(i?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1);}
-    $('trail').setAttribute('d', d); $('trail').style.opacity = (t < T.plane ? 0 : (.9 - .9*cl((t-T.plane-1.2)/.8))).toFixed(3);
-
-    words($('cta1'), t, T.mande);
-    const ch=$('chip'); if (t<T.chip) S(ch,0,'scale(.4)'); else S(ch, cl((t-T.chip)/.1), `scale(${(.4+.6*spring(t-T.chip,16,.5)).toFixed(4)})`);
-    const nTyped = cl(Math.floor((t - T.type0)/.08)+1, 0, 5);
-    $('chipTxt').textContent = 'TURMA'.slice(0, t < T.type0 ? 0 : nTyped);
-    $('cursor').style.opacity = (t < T.chip || t > T.type0 + 1.6) ? 0 : ((Math.floor(t*3.2)%2) ? .15 : 1);
-    words($('cta2'), t, T.cta2, .1);
-    rise($('ctaInicio'), t, T.inicio);
-    const lg=$('logoSlot'); if (t<T.logo) S(lg,0,'scale(.3)'); else { const p=spring(t-T.logo,13,.5); S(lg, cl((t-T.logo)/.15), `scale(${(.3+.7*p).toFixed(4)}) rotate(${(-25*(1-p)).toFixed(2)}deg)`); }
-    rise($('ctaMarca'), t, T.marca, 1e9, 30);
-    const cv=$('chev'); if (t<T.chev) S(cv,0,''); else S(cv, cl((t-T.chev)/.2), `translateY(${(Math.abs(Math.sin((t-T.chev)*3.2))*14).toFixed(2)}px)`);
+  // ================= CENA C: CTA =================
+  if(sc.style.display!=='none'){
+    cam($('camC'),t,T.irisC,[T.irisC+.1,T.logo],.04,4);
+    blobs(['cB1','cB2'],t,[[-220,60,.5,.42,170],[480,880,.4,.5,170]]);
+    marq('cM1',t,-90); marq('cM2',t,70);
+    swoosh(t,'cS1','cS2',2.2); ribbon('cR1',t,1450,40,1.2,1.6,0); ribbon('cR2',t,1410,30,.9,1.1,2);
+    drawParts('C',t);
+    words($('cta1'),t,T.mande);
+    const ch=$('chip'); if(t<T.chip) S(ch,0,'scale(.3)'); else S(ch,cl((t-T.chip)/.1),`scale(${(.3+.7*spring(t-T.chip,16,.45)+.03*beat(t)).toFixed(4)}) rotate(${(-6*(1-spring(t-T.chip,16,.45))).toFixed(2)}deg)`);
+    $('chipTxt').textContent='TURMA'.slice(0,t<T.type0?0:cl(Math.floor((t-T.type0)/.07)+1,0,5));
+    $('cursor').style.opacity=(t<T.chip||t>T.type0+1.2)?0:((Math.floor(t*3.5)%2)?.15:1);
+    const g=(t-T.type0-.5)%1; $('chipGlow').style.opacity=(t>T.type0+.5?(1-g)*.85:0).toFixed(3); $('chipGlow').style.transform=`scale(${(1+.25*g).toFixed(3)},${(1+.45*g).toFixed(3)})`;
+    words($('cta2'),t,T.cta2,.09);
+    words($('ctaInicio'),t,T.inicio,.07); $('ctaInicio').style.opacity=t<T.inicio?0:1;
+    // avião de papel: entra, faz um looping e pousa ao lado de "Direct"
+    const pts=[[-80,1250],[220,1020],[620,1060],[930,880],[960,600],[760,430],[600,560],[700,700],[812,640]];
+    const cr=(u)=>{const n=pts.length-1; const s=Math.min(n-1e-6,u*n); const i=Math.floor(s), k=s-i;
+      const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(n,i+2)];
+      const c=(a,b,c2,d)=>.5*((2*b)+(-a+c2)*k+(2*a-5*b+4*c2-d)*k*k+(-a+3*b-3*c2+d)*k*k*k);
+      return {x:c(p0[0],p1[0],p2[0],p3[0]),y:c(p0[1],p1[1],p2[1],p3[1])};};
+    const pp=eIO((t-T.plane)/1.15), pt=cr(pp), pt2=cr(Math.min(1,pp+.01));
+    const ang=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI+22, landed=pp>=1;
+    $('plane').style.opacity=t<T.plane?0:1;
+    $('plane').style.transform=`translate(${(pt.x-48).toFixed(1)}px,${(pt.y-48+(landed?Math.sin((t-T.plane)*2.6)*7:0)).toFixed(1)}px) rotate(${(landed?14+Math.sin(t*2.6)*5:ang).toFixed(1)}deg) scale(${(.55+.45*pp).toFixed(3)})`;
+    let d=''; const n=Math.floor(pp*70); for(let i=Math.max(0,n-26);i<=n;i++){const q=cr(i/70); d+=(d?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1);}
+    $('trail').setAttribute('d',d); $('trail').style.opacity=(t<T.plane?0:.9-.9*cl((t-T.plane-1.2)/.5)).toFixed(3);
+    const lg=$('logoSlot'); if(t<T.logo) S(lg,0,'scale(.2)'); else {const p=spring(t-T.logo,13,.48); S(lg,cl((t-T.logo)/.12),`scale(${(.2+.8*p).toFixed(4)}) rotate(${(-40*(1-p)).toFixed(2)}deg)`);}
+    S($('logoRing'),cl((t-T.logo-.1)/.3),`rotate(${(t*40).toFixed(1)}deg) scale(${(.6+.4*eOut((t-T.logo)/.5)).toFixed(3)})`);
+    rise($('ctaMarca'),t,T.marca,1e9,30);
+    const cv=$('chev'); if(t<T.chev) S(cv,0,''); else S(cv,cl((t-T.chev)/.2),`translateY(${(Math.abs(Math.sin((t-T.chev)*Math.PI/BEAT/1))*16).toFixed(2)}px)`);
   }
 }
-window.renderAt = renderAt; window.T = T;
-window.ready = document.fonts.ready.then(()=>{ init(); });
-
-const qs = new URLSearchParams(location.search);
-window.ready.then(()=>{
-  if (qs.has('play')){ const t0=performance.now(); const loop=()=>{ renderAt(((performance.now()-t0)/1000)%DUR); requestAnimationFrame(loop); }; loop(); }
-  else renderAt(parseFloat(qs.get('t')||'0'));
-});
+window.renderAt=renderAt; window.T=T;
+window.ready=document.fonts.ready.then(()=>{init();});
+const qs=new URLSearchParams(location.search);
+window.ready.then(()=>{ if(qs.has('play')){const t0=performance.now();const loop=()=>{renderAt(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop);};loop();}
+  else renderAt(parseFloat(qs.get('t')||'0')); });
 </script>
 </body>
 </html>

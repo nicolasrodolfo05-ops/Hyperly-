@@ -1,11 +1,11 @@
-// v2 — Renderiza index.html (60 quadros/s internos → 30 fps com motion blur), gera o áudio e o MP4.
+// v3 — Renderiza index.html (90 quadros/s internos → 30 fps com motion blur), gera o áudio e o MP4.
 // Requisitos: Node + Playwright (Chromium), Python 3 + numpy, ffmpeg.   Uso: node render.js
 const { chromium } = require('playwright');
 const { spawn, execSync } = require('child_process');
 const fs = require('fs'), path = require('path');
-const FPS = 30, SUB = 2, DUR = 25, W = 1080, H = 1920;
+const FPS = 30, SUB = 3, DUR = 23, W = 1080, H = 1920;
 const dir = __dirname;
-const OUT = path.join(dir, '..', 'Cena_e_Retomada_Reels_v2_1080x1920.mp4');
+const OUT = path.join(dir, '..', 'Cena_e_Retomada_Reels_v3_1080x1920.mp4');
 
 (async () => {
   const browser = await chromium.launch();
@@ -18,7 +18,7 @@ const OUT = path.join(dir, '..', 'Cena_e_Retomada_Reels_v2_1080x1920.mp4');
   const m = execSync(`ffmpeg -hide_banner -i "${dir}/audio/mix_pre.wav" -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1`).toString();
   const j = JSON.parse(m.slice(m.lastIndexOf('{'), m.lastIndexOf('}') + 1));
   const ln = `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset}:linear=true`;
-  // 2) vídeo: 60 quadros/s, mistura pares (motion blur) → 30 fps
+  // 2) vídeo: 90 quadros/s, mistura trios (motion blur) → 30 fps
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error',
     '-f', 'image2pipe', '-framerate', String(FPS * SUB), '-c:v', 'png', '-i', '-',
     '-i', `${dir}/audio/mix_pre.wav`,

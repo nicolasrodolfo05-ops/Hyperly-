@@ -1,0 +1,46 @@
+{
+ "h": {
+  "dur": 2.454,
+  "pausas": [
+   1.086
+  ],
+  "fonemas": "ɑːɹ juː fɹˈiː ˌɔn fɹˈaɪdeɪ? kˌomʊ vosˌe xˌespoŋdeɾˈiæ?"
+ },
+ "s1": {
+  "dur": 2.951,
+  "pausas": [
+   1.241
+  ],
+  "fonemas": "a ˈaʊlæ kˌomˈɛsæ asˈiŋ: koŋ ˌumæ sˌituasˈɐ̃ʊ̃ dʊ dʒˈiæ a dʒˈiæ."
+ },
+ "s2": {
+  "dur": 2.451,
+  "pausas": [
+   1.585
+  ],
+  "fonemas": "aˈi vosˌe trˈeɪnæ koŋ a prˌofesˈoɾæ: jˈɛs, aɪˈæm!"
+ },
+ "s3": {
+  "dur": 3.626,
+  "pausas": [
+   2.452
+  ],
+  "fonemas": "ˈeɪŋ ˈowtræ ˈaʊlæ, vosˌe ˈuzæ nˌumæ sˌituasˈɐ̃ʊ̃ nˈɔvæ: aɪm fɹˈiː ˌɔn sˈæɾɚdˌeɪ!"
+ },
+ "s4": {
+  "dur": 6.276,
+  "pausas": [
+   2.718,
+   4.45
+  ],
+  "fonemas": "iŋɡlˈez aʊ vˈivʊ, ˈeɪŋ tˈuɾəmæz dʒy trˈez a kwˈatrw ˌalˈunʊs. ˈoɪtw ˈaʊlæz ˈeɪŋ kwˈatrʊ sˌemˈɐ̃næs, por dˌuzˈeɪŋtʊz i dˌezenˈɔvy xeˈaɪs."
+ },
+ "s5": {
+  "dur": 3.296,
+  "pausas": [
+   1.898,
+   2.975
+  ],
+  "fonemas": "kˈɛr sabˈeɾ ʊs ˌoɾˈaɾjʊz dʒy fˌeveɾˈeɪɾʊ? mˈɐ̃ŋdæ tˈuɾəmæ nʊ dʒiɾˈektʃ!"
+ }
+}
